@@ -171,47 +171,6 @@
 //         //     } else aiMove = rand()%3+1;
 //         //     break;
 
-//         case 3: // Hard: First-Order Markov + bluff
-//             if(historyLength >= 2){
-//             int transition[4][4] = {0};
-
-//             for(int i = 1; i < historyLength; i++){
-//                 int prev = history[i - 1];
-//                 int curr = history[i];
-//                 transition[prev][curr]++;
-//             }
-
-//             int lastMove = history[historyLength - 1];
-
-//             int r = transition[lastMove][1];
-//             int p = transition[lastMove][2];
-//             int s = transition[lastMove][3];
-
-//             int total = r + p + s;
-//             int predictedMove;
-
-//             if(total > 0){
-//                 int rnd = rand() % total;
-//                 if(rnd < r) predictedMove = 1;
-//                 else if(rnd < r + p) predictedMove = 2;
-//                 else predictedMove = 3;
-//             } else {
-//                 predictedMove = rand()%3 + 1;
-//             }
-
-//             // Counter prediction
-//             if(predictedMove == 1) aiMove = 2;
-//             else if(predictedMove == 2) aiMove = 3;
-//             else aiMove = 1;
-
-            
-//             if(rand()%5 == 0)
-//                 aiMove = rand()%3 + 1;
-//             }
-//             else aiMove = rand()%3 + 1;
-//         break;
-
-
 //         // case 4: // Expert: last 3 moves + probability + occasional bluff
 //         //     if(historyLength>=3){
 //         //         int r=0,p=0,s=0;
@@ -228,49 +187,6 @@
 //         //         if(rand()%5==0) aiMove=rand()%3+1; 
 //         //     } else aiMove=rand()%3+1;
 //         //     break;
-
-//         case 4: // Expert: Second-Order Markov + bluff
-//             if(historyLength >= 3){
-//             int transition[4][4][4] = {0};
-
-//             // Build 2nd-order transition tensor
-//             for(int i = 2; i < historyLength; i++){
-//                 int prev1 = history[i - 2];
-//                 int prev2 = history[i - 1];
-//                 int curr  = history[i];
-//                 transition[prev1][prev2][curr]++;
-//             }
-
-//             int last1 = history[historyLength - 2];
-//             int last2 = history[historyLength - 1];
-
-//             int r = transition[last1][last2][1];
-//             int p = transition[last1][last2][2];
-//             int s = transition[last1][last2][3];
-
-//             int total = r + p + s;
-//             int predictedMove;
-
-//             if(total > 0){
-//                 int rnd = rand() % total;
-//                 if(rnd < r) predictedMove = 1;
-//                 else if(rnd < r + p) predictedMove = 2;
-//                 else predictedMove = 3;
-//             } else {
-//                 predictedMove = rand()%3 + 1;
-//             }
-
-//             // Counter prediction
-//             if(predictedMove == 1) aiMove = 2;
-//             else if(predictedMove == 2) aiMove = 3;
-//             else aiMove = 1;
-
-//             // 15% bluff (slightly less randomness at expert)
-//             if(rand()%7 == 0)
-//                 aiMove = rand()%3 + 1;
-//             }
-//             else aiMove = rand()%3 + 1;
-//         break;
 
 
 //         default: aiMove=rand()%3+1;
