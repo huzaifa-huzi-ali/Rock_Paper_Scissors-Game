@@ -53,7 +53,7 @@ void DisplayScore(int s1,int s2){
 void DisplayWinner(int s1,int s2){
     if(s1 > s2) cout << "\nPlayer 1 Wins the Game\n";
     else if(s2 > s1) cout << "\nPlayer 2/Computer/AI Wins the Game\n";
-    else cout << "\nGame Draw 🤝\n";
+    else cout << "\nGame Draw\n";
 }
 
 // ================= MENU =================
@@ -149,7 +149,7 @@ int GetAIMove(int level,int rockCount,int paperCount,int scissorCount,int histor
         case 3: // Hard: last move + bluff
             if(historyLength>0){
                 int lastMove = history[historyLength-1];
-                if(rand()%5==0) aiMove = rand()%3+1; // bluff 20%
+                if(rand()%5==0) aiMove = rand()%3+1; 
                 else{
                     if(lastMove==1) aiMove=2;
                     else if(lastMove==2) aiMove=3;
@@ -171,7 +171,7 @@ int GetAIMove(int level,int rockCount,int paperCount,int scissorCount,int histor
                 if(rnd<r) aiMove=2;
                 else if(rnd<r+p) aiMove=3;
                 else aiMove=1;
-                if(rand()%5==0) aiMove=rand()%3+1; // bluff 20%
+                if(rand()%5==0) aiMove=rand()%3+1; 
             } else aiMove=rand()%3+1;
             break;
 
@@ -195,7 +195,7 @@ void PlayerVSAI(){
     int aiLevel;
     cout << "\nChoose AI Level:\n1. Easy\n2. Medium\n3. Hard\n4. Expert\nEnter choice: ";
     cin >> aiLevel;
-    if(aiLevel<1 || aiLevel>4) aiLevel=2; // default Medium
+    if(aiLevel<1 || aiLevel>4) aiLevel=2; 
 
     int rockCount=0,paperCount=0,scissorCount=0;
     LoadAILearning(rockCount,paperCount,scissorCount);
@@ -238,7 +238,7 @@ void PlayerVSAI(){
 
 // ================= MAIN =================
 int main(){
-    srand(time(0)); // seed random
+    srand(time(0)); 
 
     while(true){
         int choice = Menu();
