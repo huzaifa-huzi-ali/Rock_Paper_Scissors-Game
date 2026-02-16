@@ -24,8 +24,8 @@ The AI is **intelligent and learns from the player** over multiple rounds and se
 
    * **Easy:** Chooses random moves.
    * **Medium:** Uses **frequency counting** of past player moves to counter.
-   * **Hard:** Uses **last move patterns + weighted counter + occasional bluffing**.
-   * **Expert:** Tracks **last 3 player moves**, uses **probabilities + occasional random move** for unpredictability.
+   * **Hard:** Uses **First-Order Markov prediction + occasional bluffing**.
+   * **Expert:** Uses **Second-Order Markov prediction + probabilities + occasional bluffing** for advanced strategy.
 
 3. **Persistent Learning Across Sessions**
 
@@ -85,8 +85,6 @@ string MoveToString(int move){
 
 ### 3️⃣ Determining the Winner
 
-The function `CheckWinner(int p1, int p2)` determines the round winner:
-
 ```cpp
 int CheckWinner(int p1,int p2){
     if(p1 == p2) return 0; // Draw
@@ -116,11 +114,11 @@ int CheckWinner(int p1,int p2){
 
 1. **Prediction:** AI predicts the player’s next move based on historical and current session data.
 
-   * **Medium AI:** Uses cumulative counts of moves across games (Rock/Paper/Scissors) to counter the most frequent player move.
-   * **Hard AI:** Uses **last move** + **pattern recognition** and occasional bluffing.
-   * **Expert AI:** Uses **last 3 moves**, calculates probabilities, and sometimes chooses random moves for unpredictability.
+   * **Medium AI:** Uses cumulative counts of moves across games to counter the most frequent player move.
+   * **Hard AI (First-Order Markov):** Predicts the next move based on the **player’s last move** and transition probabilities; adds occasional random bluffing.
+   * **Expert AI (Second-Order Markov):** Predicts based on the **last two moves**, calculates probabilities, and sometimes chooses random moves to remain unpredictable.
 
-2. **Counter Move:** AI chooses a move to **beat the predicted player move**:
+2. **Counter Move:** AI chooses a move to **beat the predicted player move**.
 
 ```cpp
 int CounterMove(int predicted){
@@ -136,26 +134,28 @@ int CounterMove(int predicted){
 Round 1 | AI predicted: Paper | Player played: Rock
 ```
 
-* Helps the player understand AI predictions.
-* Separates **prediction** (expected player move) from **actual AI move**.
+* Shows AI's prediction vs what player actually played.
+* Separates **prediction** from **actual AI move**.
 
 4. **Persistent Learning:**
 
-   * File `ai_learning.txt` stores cumulative counts: `rockCount paperCount scissorCount`
-   * Loaded at the start of a session, updated after the game.
-   * Example: `3 3 2` → Player has played Rock 3 times, Paper 3 times, Scissors 2 times across past games.
+* File `ai_learning.txt` stores cumulative counts: `rockCount paperCount scissorCount`.
+* Example: `3 3 2` → Player has played Rock 3 times, Paper 3 times, Scissors 2 times across past games.
+* AI loads this file at the start of a session and updates it at the end.
 
 ---
 
 ### 6️⃣ Round-Based System
 
 * Player chooses **number of rounds** per game.
+
 * Each round:
 
   1. Player enters move
   2. AI predicts next player move
-  3. AI chooses move to beat predicted move
+  3. AI chooses **counter move**
   4. Display moves, prediction history, and score
+
 * After all rounds, the winner is announced.
 
 ---
@@ -163,9 +163,9 @@ Round 1 | AI predicted: Paper | Player played: Rock
 ### 7️⃣ Smartness of the AI
 
 * **Medium AI:** Counters frequent player moves.
-* **Hard AI:** Observes patterns in recent moves, uses bluffing for unpredictability.
-* **Expert AI:** Uses last 3 moves for **probabilistic predictions**, adds occasional random moves to avoid being predictable.
-* AI becomes **smarter over multiple games** by storing and learning from historical player tendencies.
+* **Hard AI:** Observes last move patterns, uses bluffing.
+* **Expert AI:** Observes last 2 moves, uses probabilities, and occasional random moves to avoid predictability.
+* AI **improves over multiple games** using stored history.
 
 ---
 
@@ -182,101 +182,26 @@ Round 1 | AI predicted: Paper | Player played: Rock
   * Rock = 3
   * Paper = 3
   * Scissors = 2
-* AI loads this file at the start of a game and updates it at the end.
+
+* AI loads at start and updates after each game for long-term learning.
 
 ---
-
-         ┌─────────────────────────────┐
-         │       Start Game            │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │ Load AI Learning from File  │
-         │ rockCount, paperCount,     │
-         │ scissorCount               │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │  Player chooses number of    │
-         │  rounds                     │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │ Start Round Loop (1 to N)  │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │  Player enters move         │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │ Predict Player Move (AI)    │
-         │  - Easy: Random             │
-         │  - Medium: Frequency count  │
-         │  - Hard: Last move + bluff  │
-         │  - Expert: Last 3 moves +  │
-         │    probabilities + bluff    │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │  AI chooses Counter Move     │
-         │  (Move that beats predicted  │
-         │  player move)               │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │ Display Round Info:         │
-         │ - Player move               │
-         │ - AI predicted move         │
-         │ - AI actual move            │
-         │ - Round winner              │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │ Update Scores & Player      │
-         │ Move History (rock/paper/   │
-         │ scissors counts)            │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │ Repeat next round until N    │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │ Save AI Learning to File     │
-         │ (rockCount, paperCount,     │
-         │ scissorCount)               │
-         └─────────────┬──────────────┘
-                       │
-                       ▼
-         ┌─────────────────────────────┐
-         │ Display Final Game Winner    │
-         └─────────────────────────────┘
-
 
 ## ⚙️ How to Play
 
 1. Clone or download the repository.
 2. Compile the code:
 
-   ```bash
-   g++ -o rps_game Game.cpp
-   ```
+```bash
+g++ -std=c++17 -Wall Game.cpp -o rps_game.exe
+```
+
 3. Run the game:
 
-   ```bash
-   ./rps_game
-   ```
+```bash
+.\rps_game.exe
+```
+
 4. Select game mode, AI level (if PvAI), and number of rounds.
 5. Play! Watch AI predictions, move history, and scores.
 
@@ -284,20 +209,103 @@ Round 1 | AI predicted: Paper | Player played: Rock
 
 ## 💡 Possible Improvements
 
-* Add **color-coded output**: Green = Win, Red = Lose, Yellow = Draw
-* Add **leaderboards** saved across multiple sessions
-* Improve **AI Expert mode** using longer sequences of moves (e.g., last 5 moves)
-* Use **machine learning models** to predict complex patterns (advanced future enhancement)
+* Add **color-coded output** (Green = Win, Red = Lose, Yellow = Draw).
+* Add **leaderboards** saved across multiple sessions.
+* Enhance **Expert AI** using longer sequences (last 5 moves or more).
+* Use **machine learning models** for complex pattern prediction (future enhancement).
 
+---
 
 ## 🔗 Summary
 
-This Rock-Paper-Scissors game is more than just a simple console game. It demonstrates:
+This Rock-Paper-Scissors game demonstrates:
 
-* **Function-based programming in C++**
+* **Function-based C++ programming**
 * **Menu-driven UI**
 * **Adaptive AI algorithms**
 * **Persistent state storage**
 * **Player vs Player, Computer, and AI gameplay**
 
-It is a great project for learning **C++ programming, game logic, and basic AI concepts**.
+It’s a **fun project to learn C++ programming, game logic, and basic AI concepts**, while building an AI that **adapts and learns** over time.
+
+
+
+---
+
+         ┌────────────────────────────┐
+         │       Start Game           │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌────────────────────────────┐
+         │ Load AI Learning from File │
+         │ rockCount, paperCount,     │
+         │ scissorCount               │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌────────────────────────────┐
+         │  Player chooses number of  │
+         │  rounds                    │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌────────────────────────────┐
+         │ Start Round Loop (1 to N)  │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌────────────────────────────┐
+         │  Player enters move        │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌─────────────────────────────┐
+         │ Predict Player Move (AI)    │
+         │  - Easy: Random             │
+         │  - Medium: Weight Frequency │
+         │  - Hard: 1st Markov + bluff │
+         │  - Expert: Last 3 moves +   │
+         │    probabilities + bluff    │
+         └─────────────┬───────────── ─┘
+                       │
+                       ▼
+         ┌────────────────────────────┐
+         │  AI chooses Counter Move   │
+         │  (Move that beats predicted│
+         │  player move)              │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌────────────────────────────┐
+         │ Display Round Info:        │
+         │ - Player move              │
+         │ - AI predicted move        │
+         │ - AI actual move           │
+         │ - Round winner             │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌────────────────────────────┐
+         │ Update Scores & Player     │
+         │ Move History (rock/paper/  │
+         │ scissors counts)           │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌────────────────────────────┐
+         │ Repeat next round until N  │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌────────────────────────────┐
+         │ Save AI Learning to File   │
+         │ (rockCount, paperCount,    │
+         │ scissorCount)              │
+         └─────────────┬──────────────┘
+                       │
+                       ▼
+         ┌─────────────────────────────┐
+         │ Display Final Game Winner   │
+         └─────────────────────────────┘
+
