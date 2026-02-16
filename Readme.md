@@ -1,7 +1,3 @@
-Absolutely! Let’s make a **complete README-style documentation** for your Rock-Paper-Scissors game that explains the code, AI logic, features, and how it works. You can directly use this on **GitHub**.
-
----
-
 # 🎮 Rock-Paper-Scissors Game with Adaptive AI
 
 ## Overview
